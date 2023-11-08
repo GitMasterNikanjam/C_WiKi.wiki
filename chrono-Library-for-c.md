@@ -32,3 +32,15 @@ The Chrono library, with its capabilities for handling time and timing in C++, c
  The Chrono library can be used to timestamp events, actions, and system states in robotics applications. This is crucial for diagnostics, monitoring, and post-mission analysis.
 
 Overall, the Chrono library is a valuable tool for robotics engineers and developers who need to manage and control time in their applications, ensuring accuracy, synchronization, and precise control of robot operations, sensors, and motion. It helps improve the reliability and performance of robotic systems, particularly in applications where precise timing and coordination are essential.
+
+---------------
+The Chrono library is a C++ library introduced in C++11 and expanded in C++20 for working with date and time. It provides a comprehensive set of classes and functions to handle time-related operations in a type-safe and efficient manner.   
+
+<chrono> provides three main types of clocks: system_clock, steady_clock, and high_resolution_clock. These clocks are used to measure time in various ways.   
+
+system_clock represents the system-wide real time wall clock. It’s affected by the system’s time adjustments.   
+steady_clock represents a monotonically increasing clock that’s not affected by changes to the system time.    
+high_resolution_clock is the clock with the shortest tick period available on the system.    
+
+<chrono> also provides a collection of duration types, including duration<Rep, Period>, that can be used to represent a duration of time. Rep is the representation type (such as int or long) and Period is the ratio of the duration (such as nanoseconds or seconds).       
+Additionally, <chrono> provides a collection of time point types, including time_point<Clock, Duration>, that can be used to represent a point in time.   Clock is the clock type (such as system_clock) and Duration is the duration type (such as seconds).    
