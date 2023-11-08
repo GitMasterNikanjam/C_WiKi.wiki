@@ -53,10 +53,13 @@ to develop C and C++ programs in Visual Studio Code, you need a C/C++ compiler. 
 **Install a C/C++ Compiler:**   
 
 **Windows:**   
- If you're using Windows, you can install Visual C++ Build Tools, which includes the MSVC compiler. You can download it from the official Microsoft website.
+ If you're using Windows, you can install Visual C++ Build Tools, which includes the MSVC compiler. You can download it from the official Microsoft website.  
+Another way for windows is to install MinGW that is a open source programming tools. For how to install MinGW please use bellow link:   
+[MinGW C++ Download and Installation Link](https://ics.uci.edu/~pattis/common/handouts/mingweclipse/mingw.html)
 
 **Linux:**   
  On Linux, you can install GCC, a popular C/C++ compiler. The specific package name may vary depending on your distribution. For example, on Ubuntu, you can install it with the following command:   
 ```
 sudo apt-get install build-essential
 ```
+-------
