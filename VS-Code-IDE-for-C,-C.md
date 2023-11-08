@@ -40,9 +40,9 @@ Here are some key features and aspects of using VS Code for C and C++ developmen
 
 To get started with C and C++ development in Visual Studio Code:     
 
-. Install Visual Studio Code from the official website.    
-. Install the "C/C++" extension from the Visual Studio Code Marketplace.    
-. Create or open a C/C++ project folder.     
-. Configure your project settings and build tasks in a c_cpp_properties.json and tasks.json files, respectively.    
-. Start coding, and utilize the features provided by the extension for a smooth development experience.    
-. Overall, Visual Studio Code is a popular choice for C and C++ development due to its flexibility, wide range of extensions, and community support. It's an excellent tool for developing C and C++ applications in a lightweight and efficient environment.    
+- Install Visual Studio Code from the official website.    
+- Install the "C/C++" extension from the Visual Studio Code Marketplace.    
+- Create or open a C/C++ project folder.     
+- Configure your project settings and build tasks in a c_cpp_properties.json and tasks.json files, respectively.    
+- Start coding, and utilize the features provided by the extension for a smooth development experience.    
+- Overall, Visual Studio Code is a popular choice for C and C++ development due to its flexibility, wide range of extensions, and community support. It's an excellent tool for developing C and C++ applications in a lightweight and efficient environment.    
