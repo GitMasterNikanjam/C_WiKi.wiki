@@ -46,3 +46,17 @@ To get started with C and C++ development in Visual Studio Code:
 - Configure your project settings and build tasks in a c_cpp_properties.json and tasks.json files, respectively.    
 - Start coding, and utilize the features provided by the extension for a smooth development experience.    
 - Overall, Visual Studio Code is a popular choice for C and C++ development due to its flexibility, wide range of extensions, and community support. It's an excellent tool for developing C and C++ applications in a lightweight and efficient environment.    
+
+-------
+to develop C and C++ programs in Visual Studio Code, you need a C/C++ compiler. You'll also need to set up the compiler and configure your development environment appropriately.   
+
+**Install a C/C++ Compiler:**   
+
+**Windows:**   
+ If you're using Windows, you can install Visual C++ Build Tools, which includes the MSVC compiler. You can download it from the official Microsoft website.
+
+**Linux:**   
+ On Linux, you can install GCC, a popular C/C++ compiler. The specific package name may vary depending on your distribution. For example, on Ubuntu, you can install it with the following command:   
+```
+sudo apt-get install build-essential
+```
