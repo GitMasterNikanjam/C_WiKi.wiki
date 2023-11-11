@@ -66,5 +66,6 @@ The full manual to install and use MinGW64 is in this link:
 sudo apt-get install build-essential
 ```
 The full manual to install and use GCC on Linux is in this link:   
-[GCC on Linux](https://code.visualstudio.com/docs/cpp/config-linux)
+[GCC on Linux](https://code.visualstudio.com/docs/cpp/config-linux)    
+
 -------
