@@ -230,3 +230,153 @@ Here, `std::cref` is used to create a reference wrapper for the string c.
 Remember to be mindful of the lifetime of the data you pass to threads and use proper synchronization mechanisms when sharing data among multiple threads to avoid data races and other concurrency issues.
 
 --------
+
+## Thread Synchronization  
+A mutex, short for mutual exclusion, is a synchronization primitive used in multithreading to protect shared resources from concurrent access. The term "mutex" is often used as a generalization, referring to various types of locks or synchronization mechanisms. In C++, the <mutex> header provides facilities for working with mutexes.    
+
+Here are the key aspects of using mutexes in C++:    
+
+### std::mutex   
+The `std::mutex` class is a basic mutex type provided by the C++ Standard Library. It offers a simple way to protect shared data by ensuring that only one thread can lock the mutex at a time.    
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex myMutex;
+
+void sharedResource() {
+    std::lock_guard<std::mutex> lock(myMutex);
+    // Access shared resource safely
+    std::cout << "Thread " << std::this_thread::get_id() << " accessing shared resource.\n";
+}
+
+int main() {
+    std::thread t1(sharedResource);
+    std::thread t2(sharedResource);
+
+    t1.join();
+    t2.join();
+
+    return 0;
+}
+```
+In this example, std::lock_guard is a convenient wrapper that locks the mutex in its constructor and unlocks it in its destructor. This ensures that the mutex is always properly released, even if an exception occurs.    
+
+### std::unique_lock   
+`std::unique_lock` is another type of lock that provides more flexibility than `std::lock_guard`. It allows manual locking and unlocking, and it can be used with condition variables for more advanced synchronization scenarios.   
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex myMutex;
+
+void sharedResource() {
+    std::unique_lock<std::mutex> lock(myMutex);
+    // Access shared resource safely
+    std::cout << "Thread " << std::this_thread::get_id() << " accessing shared resource.\n";
+}
+
+int main() {
+    std::thread t1(sharedResource);
+    std::thread t2(sharedResource);
+
+    t1.join();
+    t2.join();
+
+    return 0;
+}
+```
+### Locking Strategies  
+
+- **std::lock:** This function allows you to lock multiple mutexes simultaneously, preventing potential deadlocks.    
+```cpp
+std::mutex mutex1, mutex2;
+std::lock(mutex1, mutex2);
+// Critical section
+```
+- **std::try_lock:** This function tries to lock a set of mutexes but returns immediately if any of them cannot be locked.   
+```cpp
+if (std::try_lock(mutex1, mutex2) == std::lock_status::success) {
+    // Critical section
+}
+```
+### Mutex Ownership and Recursive Locking   
+By default, a thread cannot lock the same mutex multiple times (non-recursive locking) because it can lead to deadlocks. However, you can use `std::recursive_mutex` for recursive locking, allowing the same thread to lock the mutex multiple times.  
+ ```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::recursive_mutex myMutex;
+
+void sharedResource(int depth) {
+    std::unique_lock<std::recursive_mutex> lock(myMutex);
+    // Access shared resource safely
+    std::cout << "Thread " << std::this_thread::get_id() << " accessing shared resource at depth " << depth << ".\n";
+    if (depth > 0) {
+        sharedResource(depth - 1);
+    }
+}
+
+int main() {
+    std::thread t1(sharedResource, 3);
+
+    t1.join();
+
+    return 0;
+}
+```
+In this example, the std::recursive_mutex allows the same thread to lock the mutex multiple times, as long as it releases the locks in the reverse order.    
+
+### Deadlocks
+Deadlocks can occur when multiple threads are waiting for each other to release locks. Careful design and ordering of lock acquisitions can help prevent deadlocks.   
+```cpp
+// Potential deadlock example
+std::mutex mutex1, mutex2;
+
+void threadFunction1() {
+    std::unique_lock<std::mutex> lock1(mutex1);
+    std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Simulate some work
+    std::unique_lock<std::mutex> lock2(mutex2);  // Potential deadlock
+    // Critical section
+}
+
+void threadFunction2() {
+    std::unique_lock<std::mutex> lock2(mutex2);
+    std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Simulate some work
+    std::unique_lock<std::mutex> lock1(mutex1);  // Potential deadlock
+    // Critical section
+}
+```
+Avoiding circular dependencies and using a consistent lock acquisition order across threads can help prevent deadlocks.   
+
+### std::lock_guard and Exception Safety   
+`std::lock_guard` is designed to provide exception safety. If an exception is thrown inside the critical section, the lock will be automatically released when the `std::lock_guard` goes out of scope, preventing resource leaks.     
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex myMutex;
+
+void criticalSection() {
+    std::lock_guard<std::mutex> lock(myMutex);
+    // Access shared resource safely
+    throw std::runtime_error("An error occurred in the critical section.");
+}
+
+int main() {
+    try {
+        criticalSection();
+    } catch (const std::exception& e) {
+        std::cerr << "Exception: " << e.what() << "\n";
+        // The lock is automatically released here
+    }
+
+    return 0;
+}
+```
+Mutexes are essential for managing access to shared resources in a multithreaded environment. Understanding and correctly implementing mutexes are crucial for avoiding data races, deadlocks, and other concurrency-related issues. Additionally, when using mutexes, it's essential to consider the performance impact, as excessive locking and contention can lead to reduced parallelism and scalability.     
+
