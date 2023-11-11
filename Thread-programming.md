@@ -451,3 +451,49 @@ int main() {
 ```
 Mutexes are essential for managing access to shared resources in a multithreaded environment. Understanding and correctly implementing mutexes are crucial for avoiding data races, deadlocks, and other concurrency-related issues. Additionally, when using mutexes, it's essential to consider the performance impact, as excessive locking and contention can lead to reduced parallelism and scalability.     
 
+-----------
+
+##  condition variable
+
+A condition variable is a synchronization primitive used in multithreading to enable threads to wait for a certain condition to be satisfied before proceeding with their execution. Condition variables are part of the C++ Standard Library and are defined in the `<condition_variable>` header.   
+
+Condition variables are often used in conjunction with mutexes to implement more sophisticated forms of synchronization. The basic idea is that one or more threads can wait on a condition variable until some other thread signals or notifies them that a particular condition has been met. This allows threads to synchronize their activities based on shared data or events.    
+
+Here's a complete example demonstrating the use of a condition variable to synchronize threads:   
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
+
+std::mutex myMutex;
+std::condition_variable myConditionVariable;
+bool conditionSatisfied = false;
+
+void waitForCondition() {
+    std::unique_lock<std::mutex> lock(myMutex);
+    myConditionVariable.wait(lock, []{ return conditionSatisfied; });
+    std::cout << "Condition satisfied. Continue with the work.\n";
+}
+
+void notifyCondition() {
+    {
+        std::lock_guard<std::mutex> lock(myMutex);
+        conditionSatisfied = true;
+    }
+    myConditionVariable.notify_one();
+}
+
+int main() {
+    std::thread t1(waitForCondition);
+    std::thread t2(notifyCondition);
+
+    t1.join();
+    t2.join();
+
+    return 0;
+}
+```
+In this example, `waitForCondition` waits on the condition variable until `conditionSatisfied` becomes true, and `notifyCondition` sets `conditionSatisfied` to true and notifies the waiting thread.     
+
+Condition variables are useful for scenarios where threads need to coordinate based on the state of shared data. They provide a way to avoid busy-waiting and improve the efficiency of thread synchronization. When using condition variables, it's crucial to ensure proper locking using mutexes to avoid race conditions.    
