@@ -290,13 +290,13 @@ int main() {
 ```
 ### Locking Strategies  
 
-- **std::lock:** This function allows you to lock multiple mutexes simultaneously, preventing potential deadlocks.    
+- **`std::lock`:** This function allows you to lock multiple mutexes simultaneously, preventing potential deadlocks.    
 ```cpp
 std::mutex mutex1, mutex2;
 std::lock(mutex1, mutex2);
 // Critical section
 ```
-- **std::try_lock:** This function tries to lock a set of mutexes but returns immediately if any of them cannot be locked.   
+- **`std::try_lock`:** This function tries to lock a set of mutexes but returns immediately if any of them cannot be locked.   
 ```cpp
 if (std::try_lock(mutex1, mutex2) == std::lock_status::success) {
     // Critical section
