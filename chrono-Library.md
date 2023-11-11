@@ -234,3 +234,53 @@ Various utility functions, such as `std::chrono::duration_cast` for converting b
 Remember that the availability of some features might depend on the C++ standard version and the compiler you are using. Always refer to the documentation for the specific version of C++ you are working with.    
 
 --------------------------------
+
+If you want to ensure that the loop sleeps for the remaining time to achieve a precise interval, you can calculate the remaining time after each iteration and use that value for the `std::this_thread::sleep_for`. Here's an example:    
+```cpp
+#include <iostream>
+#include <chrono>
+#include <thread>
+
+int main() {
+    using namespace std::chrono;
+
+    // Set the desired time interval
+    milliseconds interval(4);
+
+    // Get the starting time point
+    auto startTime = high_resolution_clock::now();
+
+    // Main loop
+    while (true) {
+        // Your task goes here
+
+        // Get the current time point
+        auto currentTime = high_resolution_clock::now();
+
+        // Calculate the elapsed time
+        auto elapsedTime = duration_cast<milliseconds>(currentTime - startTime);
+
+        // Check if the desired interval has passed
+        if (elapsedTime >= interval) {
+            // Your task goes here
+            std::cout << "Working every 4 ms" << std::endl;
+
+            // Reset the start time for the next interval
+            startTime = currentTime;
+        }
+
+        // Calculate the remaining time until the next interval
+        auto remainingTime = interval - elapsedTime;
+
+        // Sleep for the remaining time
+        std::this_thread::sleep_for(remainingTime);
+    }
+
+    return 0;
+}
+```
+In this modified example:   
+
+After the task is executed, the code calculates the remaining time until the next interval by subtracting the elapsed time from the desired interval.
+The `std::this_thread::sleep_for(remainingTime)` ensures that the loop sleeps for the remaining time to achieve the precise 4 ms interval.    
+Keep in mind that the actual execution time of your task inside the loop may still affect the accuracy of achieving the desired interval, and you may need to fine-tune the code based on your application's characteristics.   
