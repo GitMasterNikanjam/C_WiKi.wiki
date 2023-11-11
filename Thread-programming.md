@@ -1,11 +1,12 @@
 Thread programming in C++ involves working with threads, which are independent sequences of instructions that can run concurrently within a program. Threads are useful for parallelizing tasks, improving performance, and creating responsive applications. C++ provides support for multithreading through the <thread> header and related libraries.   
 
+## Short Review    
 Here are the key concepts and features related to thread programming in C++:   
 
-1- **`<thread>` Header:**   
+### 1- **`<thread>` Header:**   
 C++11 introduced the <thread> header, which provides facilities for creating and managing threads.   
 
-2- **Creating Threads:**   
+### 2- **Creating Threads:**   
 You can create a thread by instantiating an object of the std::thread class and passing a function or callable object to be executed in the new thread.  
    Here's a simple example:   
 
@@ -28,10 +29,10 @@ int main() {
 }
 ```
 
-3- **Joining and Detaching Threads:**    
+### 3- **Joining and Detaching Threads:**    
 The `join()` method is used to wait for a thread to finish its execution. Alternatively, you can use `detach()` to allow the thread to run independently. Be cautious when using detach because it can lead to undefined behavior if the main thread exits before the detached thread finishes.     
 
-4- **Passing Arguments to Threads:**   
+### 4- **Passing Arguments to Threads:**   
 You can pass arguments to a thread by including them in the thread constructor. Remember to use `std::ref()` for reference arguments:   
 ```cpp
 #include <iostream>
@@ -50,7 +51,7 @@ int main() {
     return 0;
 }
 ```
-5- **Thread Synchronization:**   
+### 5- **Thread Synchronization:**   
 When multiple threads access shared data concurrently, you need to ensure proper synchronization to avoid data races. C++ provides synchronization primitives such as `std::mutex`, `std::lock_guard`, and `std::unique_lock` to manage access to shared resources safely.    
 ```cpp
 #include <iostream>
@@ -75,7 +76,7 @@ int main() {
     return 0;
 }
 ```
-6- **Atomic Operations:**     
+### 6- **Atomic Operations:**     
 The `<atomic>` header provides facilities for performing atomic operations, which are operations that are guaranteed to be executed without interruption.   
 ```cpp
 #include <iostream>
@@ -102,9 +103,9 @@ int main() {
     return 0;
 }
 ```
-7- **Thread Safety and Design Considerations:**   
+### 7- **Thread Safety and Design Considerations:**   
 When designing multithreaded applications, consider the principles of thread safety and avoid shared mutable state when possible. Use synchronization mechanisms to protect shared resources and prevent data races.     
-8- **Thread Local Storage:**    
+### 8- **Thread Local Storage:**    
 C++11 introduced the thread_local keyword, allowing you to declare variables that have a separate instance for each thread.     
 ```cpp
 #include <iostream>
