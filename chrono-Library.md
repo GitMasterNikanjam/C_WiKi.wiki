@@ -134,3 +134,103 @@ f(42) = 267914296
 finished computation at Wed Jan  4 05:13:48 2017   
 elapsed time: 2.14538s    
 It’s important to note that the precision and accuracy of the clocks and durations provided by <chrono> may vary depending on the system and platform, and it’s always a good idea to check the documentation of your platform for more information.    
+
+----------------
+
+In C++, the <chrono> library provides various methods and functionalities for working with durations. Here are some key methods and operations associated with `std::chrono::duration` :    
+
+**1- Construction**   
+
+Durations can be constructed using literals or by explicitly specifying the unit of time. For example:   
+```cpp
+using namespace std::chrono;
+
+// Construct a duration of 5 seconds
+seconds sec(5);
+
+// Construct a duration of 2 milliseconds
+milliseconds ms(2);
+```
+**2- Arithmetic Operations**   
+
+Durations support basic arithmetic operations, such as addition, subtraction, multiplication, and division:    
+```cpp
+duration<int> d1 = seconds(5);
+duration<int> d2 = milliseconds(200);
+
+// Addition
+auto sum = d1 + d2;
+
+// Subtraction
+auto difference = d1 - d2;
+
+// Multiplication
+auto scaled = d1 * 2;
+
+// Division   
+auto divided = d1 / 2;
+```
+**3- Comparison Operators**     
+
+Durations can be compared using relational operators (<, >, <=, >=, ==, !=):    
+```cpp
+duration<int> d1 = seconds(5);
+duration<int> d2 = milliseconds(200);
+
+if (d1 > d2) {
+    // Do something
+}
+```
+**4- Duration Cast**   
+
+The `std::chrono::duration_cas`t function can be used to convert durations from one unit to another:     
+```cpp
+using namespace std::chrono;
+
+// Convert seconds to milliseconds
+auto durationInMilliseconds = duration_cast<milliseconds>(seconds(5));
+```
+**5- Count Accessor**    
+
+The `count()` method returns the count of ticks in the duration. For example:    
+```cpp
+duration<int> d = seconds(5);
+int count = d.count();  // Returns 5
+```
+**6- Zero and Min/Max**   
+
+The `zero()` method creates a zero-duration, and `min()` and `max()` methods provide the minimum and maximum representable durations, respectively.   
+```cpp
+using namespace std::chrono;
+
+auto zeroDuration = duration<int>::zero();
+auto minDuration = duration<int>::min();
+auto maxDuration = duration<int>::max();
+```
+These are some of the fundamental methods and operations you can perform with `std::chrono::duration` in C++. The library provides a flexible and type-safe way to work with time durations, allowing you to perform various time-related calculations.    
+ 
+**Duration Literals**     
+C++14 introduced user-defined literals for durations. You can use literals like 1s, 2ms, etc.    
+```cpp
+using namespace std::chrono_literals;
+auto duration = 5s;
+```
+**Time Point Arithmetic**    
+You can perform arithmetic operations directly on time points.     
+```cpp
+auto futureTime = currentTime + std::chrono::hours(1);
+```
+**Time Zone Support**    
+C++20 introduced some facilities for working with time zones, like `std::chrono::zoned_time` and `std::chrono::current_zone()` .    
+ 
+**Clock Durations**   
+Some clocks have associated durations, which represent the tick period of the clock.     
+```cpp
+using period = std::chrono::system_clock::period; // period is a std::ratio representing the tick period
+```
+**Utility Functions**     
+Various utility functions, such as `std::chrono::duration_cast` for converting between durations, `std::chrono::floor` for flooring time points, and `std::chrono::ceil` for ceiling time points.     
+
+Remember that the availability of some features might depend on the C++ standard version and the compiler you are using. Always refer to the documentation for the specific version of C++ you are working with.    
+
+--------------------------------
