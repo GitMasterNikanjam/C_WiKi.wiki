@@ -234,3 +234,70 @@ In this example, the program opens the file named "input.txt" in input mode and 
 Make sure the file format matches the expected input. For example, if your file contains values separated by spaces or newlines, the program should read them accordingly. Customize the code according to your specific file format and the types of variables you want to read.     
 
 Note: It's crucial to check the state of the stream after performing input operations to ensure that the reads were successful. In this example, `inputFile.good()` is used to check if the read operations were completed without errors.     
+
+--------------
+
+If you want to use the `<fstream>` library to read and write variables that are addressable (e.g., objects in memory), you need to perform serialization and deserialization. Serialization is the process of converting an object or data structure into a format that can be easily stored or transmitted, while deserialization is the reverse process of reconstructing the object from the stored format.   
+
+Here's a simple example demonstrating how to serialize and `deserialize` a custom object using the `<fstream>` library:   
+```cpp
+#include <iostream>
+#include <fstream>
+
+class MyClass {
+public:
+    int intValue;
+    double doubleValue;
+    std::string stringValue;
+
+    // Serialization method
+    void Serialize(std::ofstream& ofs) const {
+        ofs << intValue << ' ' << doubleValue << ' ' << stringValue << '\n';
+    }
+
+    // Deserialization method
+    void Deserialize(std::ifstream& ifs) {
+        ifs >> intValue >> doubleValue >> stringValue;
+    }
+};
+
+int main() {
+    // Create an instance of MyClass
+    MyClass myObject;
+    myObject.intValue = 42;
+    myObject.doubleValue = 3.14;
+    myObject.stringValue = "Hello, World!";
+
+    // Write the object to a file
+    std::ofstream outputFile("data.txt");
+    if (outputFile.is_open()) {
+        myObject.Serialize(outputFile);
+        outputFile.close();
+        std::cout << "Object written to file.\n";
+    } else {
+        std::cerr << "Unable to open the file for writing.\n";
+        return 1;
+    }
+
+    // Read the object from the file
+    std::ifstream inputFile("data.txt");
+    if (inputFile.is_open()) {
+        MyClass readObject;
+        readObject.Deserialize(inputFile);
+        inputFile.close();
+
+        // Display the read values
+        std::cout << "Read Integer Value: " << readObject.intValue << '\n';
+        std::cout << "Read Double Value: " << readObject.doubleValue << '\n';
+        std::cout << "Read String Value: " << readObject.stringValue << '\n';
+    } else {
+        std::cerr << "Unable to open the file for reading.\n";
+        return 1;
+    }
+
+    return 0;
+}
+```
+In this example, the `MyClass` object has `Serialize` and `Deserialize` methods that handle writing the object to a file and reading it back. The `Serialize` method writes the object's data members to the file, and the `Deserialize` method reads the data members from the file. Adjust these methods according to the structure of your class and the specific requirements of your application.    
+
+This is a basic example, and in real-world scenarios, you might need to handle more complex data structures or consider using libraries designed for serialization, especially if your objects contain pointers or dynamically allocated memory.     
