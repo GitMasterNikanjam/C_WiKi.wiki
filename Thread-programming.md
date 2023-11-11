@@ -302,6 +302,77 @@ if (std::try_lock(mutex1, mutex2) == std::lock_status::success) {
     // Critical section
 }
 ```
+
+In C++, there is no standalone `std::unlock` function. Instead, unlocking is typically handled implicitly when the lock object goes out of scope. When you use a lock, like `std::unique_lock` or `std::lock_guard`, the mutex is automatically released when the lock object is destructed.     
+
+Here's a quick example to illustrate this:    
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex myMutex;
+
+void criticalSection(int threadId) {
+    std::unique_lock<std::mutex> lock(myMutex);  // Lock the mutex
+
+    // Access shared resource safely
+    for (int i = 0; i < 5; ++i) {
+        std::cout << "Thread " << threadId << ": " << i << "\n";
+    }
+
+    // The mutex is automatically released when 'lock' goes out of scope
+}  // 'lock' is destructed here, releasing the mutex
+
+int main() {
+    std::thread t1(criticalSection, 1);
+    std::thread t2(criticalSection, 2);
+
+    t1.join();
+    t2.join();
+
+    return 0;
+}
+```
+In this example:   
+
+The `std::unique_lock` object lock is created and locks the mutex when constructed.   
+When the lock object goes out of scope at the end of the criticalSection function or when the thread function exits, it is destructed, and the mutex is automatically released.   
+The use of `std::unique_lock` provides additional flexibility compared to `std::lock_guard` because you can explicitly unlock the mutex before the end of the scope if needed. For example:   
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex myMutex;
+
+void criticalSection(int threadId) {
+    std::unique_lock<std::mutex> lock(myMutex);  // Lock the mutex
+
+    // Access shared resource safely
+    for (int i = 0; i < 5; ++i) {
+        std::cout << "Thread " << threadId << ": " << i << "\n";
+    }
+
+    // Explicitly unlock the mutex before the end of the scope
+    lock.unlock();
+
+    // Additional work without holding the mutex
+
+}  // 'lock' is destructed here, releasing the mutex
+
+int main() {
+    std::thread t1(criticalSection, 1);
+    std::thread t2(criticalSection, 2);
+
+    t1.join();
+    t2.join();
+
+    return 0;
+}
+```
+Remember that it's generally a good practice to let the lock object handle the unlocking implicitly, as it helps ensure that the mutex is released in case of exceptions or other unforeseen issues.      
+
 ### Mutex Ownership and Recursive Locking   
 By default, a thread cannot lock the same mutex multiple times (non-recursive locking) because it can lead to deadlocks. However, you can use `std::recursive_mutex` for recursive locking, allowing the same thread to lock the mutex multiple times.  
  ```cpp
