@@ -9,5 +9,5 @@ Welcome to the C_utility wiki!
 
 - **techniques:**
   - [How use try catch in C](https://github.com/GitMasterNikanjam/C_utility/wiki/How-use-try-catch-in-C---)   
-  -[Thread programming](https://github.com/GitMasterNikanjam/C_utility/wiki/Thread-programming)   
-  -[VS Code IDE for C, CPP](https://github.com/GitMasterNikanjam/C_utility/wiki/VS-Code-IDE-for-C,-CPP)    
+  - [Thread programming](https://github.com/GitMasterNikanjam/C_utility/wiki/Thread-programming)   
+  - [VS Code IDE for C, CPP](https://github.com/GitMasterNikanjam/C_utility/wiki/VS-Code-IDE-for-C,-CPP)    
