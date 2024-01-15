@@ -1,7 +1,7 @@
 Welcome to the C_utility wiki!
 
 # Useful Links
-[Get Started Learning C CPlusPlus Programmin](https://github.com/GitMasterNikanjam/C_utility/wiki/Get-Started-Learning-C-CPlusPlus-Programming)
+[Get Started Learning C Programming](https://github.com/GitMasterNikanjam/C_utility/wiki/Get-Started-Learning-C-Programming)
 
 # Table Of Contents
 - **Libraries:**   
