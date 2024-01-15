@@ -1,6 +1,6 @@
 Welcome to the C_utility wiki!
 
-# General Topics
+# Table Of Contents
 - **Libraries:**   
   - [chrono Library](https://github.com/GitMasterNikanjam/C_utility/wiki/chrono-Library)   
   - [cstdlib in Cpp](https://github.com/GitMasterNikanjam/C_utility/wiki/cstdlib-in-Cpp)   
