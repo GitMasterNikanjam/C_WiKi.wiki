@@ -1,9 +1,10 @@
 Welcome to the C_utility wiki!
 
-# Useful Links
-[Get Started Learning C Programming](https://github.com/GitMasterNikanjam/C_utility/wiki/Get-Started-Learning-C-Programming)
-
 # Table Of Contents
+
+- **Useful Links:**   
+  - [Get Started Learning C Programming](https://github.com/GitMasterNikanjam/C_utility/wiki/Get-Started-Learning-C-Programming)
+
 - **Libraries:**   
   - [chrono Library](https://github.com/GitMasterNikanjam/C_utility/wiki/chrono-Library)   
   - [cstdlib in Cpp](https://github.com/GitMasterNikanjam/C_utility/wiki/cstdlib-in-Cpp)   
