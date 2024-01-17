@@ -16,26 +16,26 @@ It's important to note that while low-pass filters are designed to allow low-fre
 
 # Equations
 
-**Continuous**
+**Continuous**    
 To configure the filter for continuous time, set the Sample time property to 0. This representation is equivalent to the continuous transfer function:
 
 G(s)= K/(Ts+1)
 
-where:
+where:   
 
-- **K** is the filter gain.
+- **K** is the filter gain.   
 
-- **T** is the filter time constant.
+- **T** is the filter time constant.   
 
-From the preceding transfer function, the filter defining equations are:
+From the preceding transfer function, the filter defining equations are:    
 
 ![image](https://github.com/GitMasterNikanjam/C_utility/assets/19185155/382db860-fa11-4096-bbf5-f6ec7ecfbff0)
 
-where:
+where:   
 
-- **u** is filter input.
+- **u** is filter input.   
 
-- **x** is filter state.
+- **x** is filter state.  
 
 - **y** is filter output.
 
