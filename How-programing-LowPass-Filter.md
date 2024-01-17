@@ -72,3 +72,15 @@ where:
 
 - **u0** is the initial input to the block.
 
+----------------------------------
+
+# Electronic low-pass filters
+
+One simple low-pass filter [circuit] consists of a [resistor] in series with a [load], and a [capacitor] in parallel with the load. The capacitor exhibits [reactance], and blocks low-frequency signals, forcing them through the load instead. At higher frequencies, the reactance drops, and the capacitor effectively functions as a short circuit. The combination of resistance and capacitance gives the [time constant] of the filter T  
+
+![image](https://github.com/GitMasterNikanjam/C_utility/assets/19185155/b1c27cf4-1ab9-4bf2-80e9-c0dc8d57f553)
+
+The break frequency, also called the turnover frequency, corner frequency, or [cutoff frequency] (in hertz), is determined by the time constant:    
+
+![image](https://github.com/GitMasterNikanjam/C_utility/assets/19185155/9a165645-4c88-42bf-bc5f-55c94d9dde3b)
+
