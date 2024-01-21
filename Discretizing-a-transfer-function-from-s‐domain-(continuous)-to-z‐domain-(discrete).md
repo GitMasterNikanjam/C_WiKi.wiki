@@ -1,5 +1,7 @@
 The Reference of this page is: https://x-engineer.org/discretizing-transfer-function/
 
+----------------------------------------
+
 Discretization is the process through which a continuous system (function/equation) is converted into a discrete system (function/equation). In engineering applications we use computers and microcontrollers to carry out computing and control tasks. These machines need discretized mathematical models of the control functions, which are suitable for numerical implementation and evaluation.    
 
 Every time a continuous system is discretized, there will be some level of discretization error. This happens because the discretized model is an approximation of the continuous model.    
