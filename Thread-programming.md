@@ -550,3 +550,41 @@ Let's delve deeper into the benefits of functors in C++:
 Overall, functors offer a powerful mechanism for encapsulating behavior and state, providing flexibility, customizability, and compatibility with standard library utilities and multithreading scenarios. They are a fundamental concept in modern C++ programming, enabling cleaner and more expressive code.        
     
 functors can have other member functions and variables just like any other class in C++. This is one of the key advantages of functors - they can encapsulate both behavior (via the operator() or other member functions) and state (via member variables).   
+
+---------------------------
+## hardware_concurrency:
+
+std::thread::hardware_concurrency() is a function in the C++ standard library, specifically in the <thread> header, introduced in the C++11 standard. It is used to query the number of concurrent threads supported by the underlying hardware. The function returns an unsigned integer representing the number of hardware threads, which generally correspond to the number of CPU cores available on the system.    
+
+Here's a brief example of how you might use it:   
+```cpp
+#include <iostream>
+#include <thread>
+
+int main() {
+    unsigned int num_threads = std::thread::hardware_concurrency();
+    if (num_threads == 0) {
+        std::cout << "Couldn't determine the number of hardware threads." << std::endl;
+    } else {
+        std::cout << "Number of hardware threads: " << num_threads << std::endl;
+    }
+    return 0;
+}
+```
+Keep in mind that the return value of std::thread::hardware_concurrency() is just a hint, and the actual number of threads you can effectively use in your program may be limited by factors such as operating system constraints, resource availability, and scheduling policies. Additionally, some platforms may not provide accurate or meaningful information, in which case the function may return 0. Therefore, it's usually used as guidance for designing thread-based algorithms rather than as a strict limitation.     
+
+you can use more threads than the value returned by std::thread::hardware_concurrency(). This function simply provides a hint regarding the number of hardware threads available on the system, typically corresponding to the number of CPU cores.     
+
+Using more threads than the reported hardware concurrency is possible, but it doesn't necessarily mean that your program will execute faster. If you spawn more threads than there are physical cores, the operating system will time-slice the available cores among the threads, resulting in context switching overhead and potentially degraded performance due to contention for CPU resources.    
+
+However, there are scenarios where using more threads than hardware concurrency can be beneficial, such as when threads are waiting on I/O operations (disk, network, etc.), or when you have a workload that can be parallelized across multiple threads but doesn't saturate the CPU cores.    
+
+It's important to consider factors such as the nature of your workload, the capabilities of your hardware, and any constraints imposed by the operating system when deciding on the optimal number of threads for your application. Experimentation and profiling are often necessary to determine the best threading strategy for your specific use case.      
+
+When you use multiple threads in a program, the operating system scheduler is responsible for assigning those threads to CPU cores for execution. Whether each thread runs on a separate CPU core depends on various factors including the operating system's scheduling algorithm, the workload of the system, and the specific instructions in your code.    
+
+In general, modern operating systems employ sophisticated scheduling algorithms that aim to efficiently utilize CPU resources by dynamically assigning threads to available CPU cores. This means that even if you have four threads in your program, they may not necessarily be pinned to individual CPU cores. Instead, the operating system may decide to time-slice the threads across the available cores, allowing them to share the CPU resources.    
+
+However, you can use techniques such as thread affinity to influence how threads are scheduled onto CPU cores. Thread affinity allows you to bind a thread to a specific CPU core, which can sometimes improve performance by reducing cache misses and improving CPU cache utilization. Keep in mind though, that manually managing thread affinity should be done judiciously, as it can also lead to suboptimal performance in certain scenarios.    
+
+In summary, while it's possible that each thread runs on a separate CPU core, it's not guaranteed. The operating system scheduler dynamically manages thread execution across CPU cores based on system workload and scheduling policies.    
