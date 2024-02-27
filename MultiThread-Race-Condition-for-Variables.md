@@ -68,4 +68,52 @@ int main() {
     return 0;
 }
 ```
-In this version, std::lock_guard is used to create a lock guard object lock, which locks the mutex mtx upon construction and unlocks it upon destruction (when it goes out of scope). This ensures that the mutex is always properly locked and unlocked, even in the presence of exceptions or early returns.   
+In this version, std::lock_guard is used to create a lock guard object lock, which locks the mutex mtx upon construction and unlocks it upon destruction (when it goes out of scope). This ensures that the mutex is always properly locked and unlocked, even in the presence of exceptions or early returns.  
+
+---------------------------
+## Shared Lock
+
+A shared lock (also known as a shared mutex or reader-writer lock) allows multiple threads to acquire a lock in read mode simultaneously, as long as no thread is holding the lock in write mode. This can be useful in scenarios where multiple threads need to read a shared resource concurrently but only one thread at a time should be allowed to write to it.     
+
+In C++, you can use std::shared_mutex (or std::shared_timed_mutex for timed locking) to implement a shared lock. However, std::shared_mutex is available only in C++17 and later.   
+
+Let's adapt the previous example to use std::shared_mutex:     
+```cpp
+#include <iostream>
+#include <thread>
+#include <shared_mutex>
+
+std::shared_mutex smtx;
+int globalVariable = 0;
+
+void writerFunction() {
+    // Use std::unique_lock to write to the global variable
+    std::unique_lock<std::shared_mutex> lock(smtx);
+    globalVariable = 42; // Write to the global variable
+}
+
+void readerFunction() {
+    // Use std::shared_lock to read from the global variable
+    std::shared_lock<std::shared_mutex> lock(smtx);
+    std::cout << "The value of globalVariable is: " << globalVariable << std::endl;
+}
+
+int main() {
+    std::thread writerThread(writerFunction);
+    std::thread readerThread(readerFunction);
+
+    writerThread.join();
+    readerThread.join();
+
+    return 0;
+}
+```
+In this version, std::unique_lock is used for writing (to get exclusive access), and std::shared_lock is used for reading (to allow shared access). This ensures that multiple reader threads can concurrently access the global variable, while writer threads will have exclusive access to it.   
+
+Using std::shared_mutex is a good approach if your scenario involves frequent reading and occasional writing to a shared resource, as it allows for more concurrency compared to a simple mutex lock. However, keep in mind that std::shared_mutex incurs a slightly higher overhead compared to std::mutex, so you should use it judiciously based on your specific requirements.   
+
+ In a scenario where only one thread reads while another writes, using a shared lock isn't necessary. A shared lock is useful when multiple threads might read simultaneously while ensuring exclusive access for writing.   
+
+For the case of one thread reading and one thread writing, you can simply use a standard mutex lock to ensure exclusive access to the shared resource. Here's how you would modify the example:   
+
+In this case, using a std::mutex ensures that only one thread (either the reader or the writer) can access the global variable at any given time. So, there's no need for the added complexity of a shared lock.    
