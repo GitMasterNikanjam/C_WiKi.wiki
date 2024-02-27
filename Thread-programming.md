@@ -497,6 +497,7 @@ int main() {
 In this example, `waitForCondition` waits on the condition variable until `conditionSatisfied` becomes true, and `notifyCondition` sets `conditionSatisfied` to true and notifies the waiting thread.     
 
 Condition variables are useful for scenarios where threads need to coordinate based on the state of shared data. They provide a way to avoid busy-waiting and improve the efficiency of thread synchronization. When using condition variables, it's crucial to ensure proper locking using mutexes to avoid race conditions.
+
 --------------------------------
 ## Functor  
 In C++, a functor is a class or a struct that behaves like a function. Functors are often used in conjunction with standard library algorithms, such as std::transform, std::sort, std::for_each, etc., where they serve as customizable function objects.   
