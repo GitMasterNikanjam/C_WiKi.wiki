@@ -14,6 +14,7 @@ Welcome to the C_utility wiki!
 - **techniques:**
   - [How use try catch in C](https://github.com/GitMasterNikanjam/C_utility/wiki/How-use-try-catch-in-C---)   
   - [Thread programming](https://github.com/GitMasterNikanjam/C_utility/wiki/Thread-programming)   
+  - [MultiThread Race Condition for Variables](https://github.com/GitMasterNikanjam/C_utility/wiki/MultiThread-Race-Condition-for-Variables)
   - [VS Code IDE for C, CPP](https://github.com/GitMasterNikanjam/C_utility/wiki/VS-Code-IDE-for-C,-CPP)    
   - [How programing LowPass Filter](https://github.com/GitMasterNikanjam/C_utility/wiki/How-programing-LowPass-Filter)
   - [Discretizing a transfer function from s‐domain (continuous) to z‐domain (discrete)](https://github.com/GitMasterNikanjam/C_utility/wiki/Discretizing-a-transfer-function-from-s%E2%80%90domain-(continuous)-to-z%E2%80%90domain-(discrete))
