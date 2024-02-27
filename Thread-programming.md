@@ -496,4 +496,56 @@ int main() {
 ```
 In this example, `waitForCondition` waits on the condition variable until `conditionSatisfied` becomes true, and `notifyCondition` sets `conditionSatisfied` to true and notifies the waiting thread.     
 
-Condition variables are useful for scenarios where threads need to coordinate based on the state of shared data. They provide a way to avoid busy-waiting and improve the efficiency of thread synchronization. When using condition variables, it's crucial to ensure proper locking using mutexes to avoid race conditions.    
+Condition variables are useful for scenarios where threads need to coordinate based on the state of shared data. They provide a way to avoid busy-waiting and improve the efficiency of thread synchronization. When using condition variables, it's crucial to ensure proper locking using mutexes to avoid race conditions.
+--------------------------------
+## Functor  
+In C++, a functor is a class or a struct that behaves like a function. Functors are often used in conjunction with standard library algorithms, such as std::transform, std::sort, std::for_each, etc., where they serve as customizable function objects.   
+
+When used with multithreading in C++, functors can be passed to threading APIs like std::thread to execute parallel tasks. Here's a basic example:  
+```cpp
+#include <iostream>
+#include <thread>
+
+// Functor to be executed in a separate thread
+class MyFunctor {
+public:
+    void operator()() {
+        for (int i = 0; i < 5; ++i) {
+            std::cout << "Thread executing: " << i << std::endl;
+        }
+    }
+};
+
+int main() {
+    MyFunctor functor;
+
+    // Create a thread and execute the functor
+    std::thread t(functor);
+
+    // Join the thread with the main thread
+    t.join();
+
+    return 0;
+}
+```
+In this example, MyFunctor is a functor class with operator() overloaded. This operator allows objects of MyFunctor to be called as if they were functions. The std::thread constructor accepts a functor object, and when the thread is started, the functor's operator() is invoked in a separate thread of execution.    
+
+Functors are often preferred over plain function pointers or function objects because they can encapsulate state along with behavior, allowing for more flexible and reusable code. Additionally, they can be easily passed to algorithms and threading APIs without needing to modify existing code extensively.          
+
+Let's delve deeper into the benefits of functors in C++:    
+
+1- **Encapsulation of State:** Functors can encapsulate state along with behavior. Unlike regular functions, which cannot store state between calls unless using global variables or static variables, functors can maintain internal state as member variables. This makes them useful for maintaining context or configuration across multiple invocations.   
+
+2- **Flexibility:** Functors provide greater flexibility compared to regular functions. They can be customized through constructor parameters or member variables, allowing for different behavior based on the functor's internal state. This flexibility makes them versatile for various use cases.    
+
+3- **Customizability:** Functors can be tailored to specific requirements. You can define different functor classes with different behavior, allowing you to reuse the same interface with varying implementations. This makes your code more modular and easier to maintain.   
+
+4- **Compatibility with Standard Library Algorithms:** Functors are compatible with standard library algorithms such as std::sort, std::transform, std::for_each, etc. These algorithms often accept function objects or functors as arguments, allowing you to apply custom behavior to collections or ranges of data.    
+
+5- **Thread Safety:** Functors can encapsulate thread-safe behavior. By managing internal state within the functor and ensuring proper synchronization mechanisms are in place, you can create thread-safe functors. This is particularly useful in multithreaded environments where shared resources need to be accessed concurrently.    
+
+6- **Better Performance:** In some cases, using a functor can lead to better performance compared to passing a regular function pointer. Functors can be inlined by the compiler, potentially reducing function call overhead and improving execution speed.    
+
+Overall, functors offer a powerful mechanism for encapsulating behavior and state, providing flexibility, customizability, and compatibility with standard library utilities and multithreading scenarios. They are a fundamental concept in modern C++ programming, enabling cleaner and more expressive code.        
+    
+functors can have other member functions and variables just like any other class in C++. This is one of the key advantages of functors - they can encapsulate both behavior (via the operator() or other member functions) and state (via member variables).   
