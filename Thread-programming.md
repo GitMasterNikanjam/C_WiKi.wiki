@@ -402,27 +402,112 @@ int main() {
 In this example, the std::recursive_mutex allows the same thread to lock the mutex multiple times, as long as it releases the locks in the reverse order.    
 
 ### Deadlocks
-Deadlocks can occur when multiple threads are waiting for each other to release locks. Careful design and ordering of lock acquisitions can help prevent deadlocks.   
-```cpp
-// Potential deadlock example
-std::mutex mutex1, mutex2;
+A deadlock is a situation in concurrent programming where two or more threads are unable to proceed because each is waiting for the other to release a resource. This creates a cyclic dependency where none of the threads can continue execution. Deadlocks can severely impact the stability and performance of a concurrent system.   
 
-void threadFunction1() {
-    std::unique_lock<std::mutex> lock1(mutex1);
+Deadlocks typically occur when the following four conditions hold simultaneously:   
+
+1- **Mutual Exclusion:** At least one resource must be held in a non-shareable mode. This means that only one thread can use the resource at a time.  
+2- **Hold and Wait:** A thread must hold at least one resource and must be waiting to acquire additional resources that are currently held by other threads.   
+3- **No Preemption:** Resources cannot be forcibly taken away from a thread holding them; they must be released voluntarily.   
+4- **Circular Wait:** There must be a circular chain of two or more threads, each of which is waiting for a resource held by the next thread in the chain. 
+  
+To avoid or solve deadlocks, several strategies can be employed:    
+
+1- **Avoidance:** Prevent the conditions that lead to deadlocks from occurring. This can be achieved by carefully designing the system to avoid having circular dependencies between resources. For example, always acquiring resources in a consistent order can prevent circular wait conditions.    
+
+2- **Detection and Recovery:** Implement mechanisms to detect deadlocks when they occur and take corrective action to recover from them. This might involve periodically checking for deadlocks and aborting or restarting threads to break the deadlock.    
+
+3- **Prevention:** Use techniques such as timeouts or resource allocation strategies to prevent threads from waiting indefinitely. For example, if a thread cannot acquire a resource within a certain time limit, it may release the resources it currently holds and retry later.   
+
+4- **Resource Ordering:** Define a strict ordering of resource acquisition and ensure that all threads acquire resources in the same order to prevent circular wait conditions.    
+
+5- **Lock Hierarchies:** Establish a hierarchy for resource acquisition and ensure that threads always acquire resources in a top-down manner. This prevents lower-level resources from being locked while higher-level resources are still being held.    
+
+6- **Avoidance of Nested Locks:** Avoid acquiring multiple locks in nested fashion where one lock is acquired while holding another lock. If you need to acquire multiple locks, ensure that they are acquired in a consistent order across all threads.   
+
+7- **Use Deadlock-Free Data Structures and Algorithms:** Prefer data structures and algorithms that are inherently deadlock-free or less prone to deadlocks. For example, consider using lock-free or wait-free data structures when possible.    
+ 
+By understanding the conditions that lead to deadlocks and implementing appropriate strategies to prevent or mitigate them, you can ensure the reliability and robustness of concurrent software systems.    
+
+let's consider a simple example involving two threads, each holding a lock on a resource the other thread needs:
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex mutexA;
+std::mutex mutexB;
+
+void threadFunctionA() {
+    std::lock_guard<std::mutex> lockA(mutexA);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Simulate some work
-    std::unique_lock<std::mutex> lock2(mutex2);  // Potential deadlock
-    // Critical section
+    std::cout << "Thread A acquired lock on mutexA" << std::endl;
+    std::lock_guard<std::mutex> lockB(mutexB); // Thread A attempts to acquire lock on mutexB
+    std::cout << "Thread A acquired lock on mutexB" << std::endl;
 }
 
-void threadFunction2() {
-    std::unique_lock<std::mutex> lock2(mutex2);
+void threadFunctionB() {
+    std::lock_guard<std::mutex> lockB(mutexB);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Simulate some work
-    std::unique_lock<std::mutex> lock1(mutex1);  // Potential deadlock
-    // Critical section
+    std::cout << "Thread B acquired lock on mutexB" << std::endl;
+    std::lock_guard<std::mutex> lockA(mutexA); // Thread B attempts to acquire lock on mutexA
+    std::cout << "Thread B acquired lock on mutexA" << std::endl;
+}
+
+int main() {
+    std::thread threadA(threadFunctionA);
+    std::thread threadB(threadFunctionB);
+
+    threadA.join();
+    threadB.join();
+
+    return 0;
 }
 ```
-Avoiding circular dependencies and using a consistent lock acquisition order across threads can help prevent deadlocks.   
+In this example, threadFunctionA and threadFunctionB represent two threads. Each thread acquires a lock on one mutex (mutexA for threadFunctionA and mutexB for threadFunctionB). After acquiring the first lock, each thread attempts to acquire the lock on the other mutex.   
 
+Now, if threadFunctionA and threadFunctionB are executed concurrently, they can lead to a deadlock. Here's how:   
+
+threadFunctionA acquires mutexA and then attempts to acquire mutexB.   
+At the same time, threadFunctionB acquires mutexB and then attempts to acquire mutexA.   
+If threadFunctionA and threadFunctionB run concurrently, they can reach a point where each thread holds one lock and waits indefinitely for the other lock to be released, resulting in a deadlock.     
+
+One common solution to prevent deadlocks is to ensure that threads always acquire locks in a consistent order. This prevents the circular wait condition that leads to deadlocks. Let's modify the previous example to ensure that both threads acquire locks in the same order:   
+```cpp
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex mutexA;
+std::mutex mutexB;
+
+void threadFunctionA() {
+    std::lock(mutexA, mutexB); // Acquire both locks in a consistent order
+    std::lock_guard<std::mutex> lockA(mutexA, std::adopt_lock);
+    std::lock_guard<std::mutex> lockB(mutexB, std::adopt_lock);
+    std::cout << "Thread A acquired locks on mutexA and mutexB" << std::endl;
+}
+
+void threadFunctionB() {
+    std::lock(mutexA, mutexB); // Acquire both locks in a consistent order
+    std::lock_guard<std::mutex> lockA(mutexA, std::adopt_lock);
+    std::lock_guard<std::mutex> lockB(mutexB, std::adopt_lock);
+    std::cout << "Thread B acquired locks on mutexA and mutexB" << std::endl;
+}
+
+int main() {
+    std::thread threadA(threadFunctionA);
+    std::thread threadB(threadFunctionB);
+
+    threadA.join();
+    threadB.join();
+
+    return 0;
+}
+```
+In this modified example, both threadFunctionA and threadFunctionB use std::lock to acquire both locks mutexA and mutexB, but they do so in a consistent order. This consistent order ensures that if one thread has acquired mutexA, the other thread will wait until mutexA is released before attempting to acquire it. This prevents the circular wait condition and avoids the possibility of deadlock.    
+
+Additionally, std::adopt_lock is used in the std::lock_guard constructors to indicate that the mutexes are already locked and owned by the current thread, preventing them from being locked again.    
 ### std::lock_guard and Exception Safety   
 `std::lock_guard` is designed to provide exception safety. If an exception is thrown inside the critical section, the lock will be automatically released when the `std::lock_guard` goes out of scope, preventing resource leaks.     
 ```cpp
