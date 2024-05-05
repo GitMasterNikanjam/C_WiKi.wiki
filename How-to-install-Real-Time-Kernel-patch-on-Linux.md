@@ -1,13 +1,8 @@
 Install Ubuntu on Real hardware.   
 Download a kernel from this link:  
-https://mirrors.edge.kernel.org/pub/linux/kernel/   
-
-Hint: 
-What means Number/version 4.13.15
-4: Kernel version
-13: Major revision
-15: Minor revision
-! Kernel version and major revision number must be the same.  
+https://mirrors.edge.kernel.org/pub/linux/kernel/ 
+Download a patch for real time from link:
+https://wiki.linuxfoundation.org/realtime/start
 
 create a directory in home dir with
 
