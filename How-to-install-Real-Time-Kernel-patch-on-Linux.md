@@ -1,7 +1,7 @@
 Install Ubuntu on Real hardware.   
 Download a kernel from this link:  
-https://mirrors.edge.kernel.org/pub/linux/kernel/ 
-Download a patch for real time from link:
+https://mirrors.edge.kernel.org/pub/linux/kernel/     
+Download a patch for real time from link:    
 https://wiki.linuxfoundation.org/realtime/start
 
 create a directory in home dir with
