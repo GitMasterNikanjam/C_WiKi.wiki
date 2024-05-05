@@ -49,6 +49,7 @@ We need some tools to build kernel, install them with
 ```bash
 sudo apt-get build-dep linux
 sudo apt-get install libncurses-dev flex bison openssl libssl-dev dkms libelf-dev libudev-dev libpci-dev libiberty-dev autoconf fakeroot
+sudo apt install build-essential git libssl-dev libelf-dev
 ```
 To enable all Ubuntu configurations, we simply use
 
