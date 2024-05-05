@@ -114,3 +114,18 @@ sudo reboot
 uname -a
 Linux ros2host 5.4.78-rt44 #1 SMP PREEMPT_RT Fri Nov 6 10:37:59 CET 2020 x86_64 xx
 ```
+# [Error in compiling/installing RealTime Kernel on Ubuntu](https://askubuntu.com/questions/1327749/error-in-compiling-installing-realtime-kernel-on-ubuntu-20-04-2-lts)
+If you see this error:  
+```bash
+make[2]: *** [debian/rules:6: build] Errore 2
+dpkg-buildpackage: Errore: debian/rules build subprocess returned exit status 2
+make[1]: *** [scripts/Makefile.package:77: deb-pkg] Errore 2
+make: *** [Makefile:1464: deb-pkg] Errore 2
+```
+You can change your config file .config
+
+CONFIG_SYSTEM_TRUSTED_KEYS="debian/canonical-certs.pem"   
+
+to   
+
+CONFIG_SYSTEM_TRUSTED_KEYS=""   
