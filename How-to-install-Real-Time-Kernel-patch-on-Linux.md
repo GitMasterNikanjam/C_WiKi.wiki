@@ -19,6 +19,15 @@ wget https://mirrors.edge.kernel.org/pub/linux/kernel/v5.x/linux-x.x.x.tar.gz
 ```   
 unpack it with
 ```bash
+tar -xzf linux-5.4.78.tar.gz
+```
+download rt_preempt patch matching the Kernel version we just downloaded over at http://cdn.kernel.org/pub/linux/kernel/projects/rt   
+```bash
+wget http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/older/patch-5.4.78-rt44.patch.gz
+```
+unpack it with     
+
+```bash
 gunzip patch-x.x.x-rtxx.patch.gz
 ```
 Then switch into the linux directory with
