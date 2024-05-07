@@ -96,6 +96,11 @@ Save and exit menuconfig. Now we’re going to build the kernel which will take 
 ```bash
 make -j `nproc` deb-pkg
 ```
+If appeared error relative to no git repository exist, then use this command instead of previous command:  
+```bash
+make -j `nproc` bindeb-pkg
+```
+
 After the build is finished check the debian packages
 
 ```bash
