@@ -2,7 +2,7 @@
 https://www.acontis.com/en/building-a-real-time-linux-kernel-in-ubuntu-preemptrt.html    
 https://askubuntu.com/questions/1349568/installing-real-time-patch-for-ubuntu-20-04   
 [Ubunto pro documentation](https://documentation.ubuntu.com/pro/?_gl=1*jr4ocz*_gcl_au*NTIzMjQyOTE3LjE3MTQ0NTcyODk.&_ga=2.124493642.1733921763.1715424476-507049000.1715424476)  
-
+[No OpenSSL sign-file signing_key.pem leads to error while loading kernel modules](https://superuser.com/questions/1214116/no-openssl-sign-file-signing-key-pem-leads-to-error-while-loading-kernel-modules)
 
 --------------------------------------------
 Install Ubuntu on Real hardware.   
