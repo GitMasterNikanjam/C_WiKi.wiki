@@ -183,5 +183,5 @@ make: *** [Makefile:1464: deb-pkg] Errore 2
 ```
 You can change your config file .config
 
-1- Edit .config file, comment out CONFIG_DEBUG_INFO_BTF, and remove values from CONFIG_MODULE_SIG_KEY, CONFIG_SYSTEM_TRUSTED_KEYS, CONFIG_SYSTEM_REVOCATION_KEYS    
-2- If compilation fails again, comment out CONFIG_MODULE_SIG_FORCE and CONFIG_MODULE_SIG_ALL in the .config file.
+1- Edit **.config** file, comment out **CONFIG_DEBUG_INFO_BTF**, and remove values from **CONFIG_MODULE_SIG_KEY**, **CONFIG_SYSTEM_TRUSTED_KEYS**, **CONFIG_SYSTEM_REVOCATION_KEYS**    
+2- If compilation fails again, comment out **CONFIG_MODULE_SIG_FORCE** and **CONFIG_MODULE_SIG_ALL** in the **.config** file.
