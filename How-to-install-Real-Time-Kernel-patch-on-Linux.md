@@ -1,4 +1,4 @@
-### Some useful links:
+### Some useful links:   
 https://www.acontis.com/en/building-a-real-time-linux-kernel-in-ubuntu-preemptrt.html 
 --------------------------------------------
 Install Ubuntu on Real hardware.   
