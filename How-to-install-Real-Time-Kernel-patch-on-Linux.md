@@ -8,10 +8,6 @@ https://askubuntu.com/questions/1466874/installing-preempt-rt-kernel-on-ubuntu-2
 
 --------------------------------------------
 Install Ubuntu on Real hardware.   
-Download a kernel from this link:  
-https://mirrors.edge.kernel.org/pub/linux/kernel/     
-Download a patch for real time from link:    
-https://wiki.linuxfoundation.org/realtime/start
 
 create a directory in home dir with
 
@@ -187,8 +183,5 @@ make: *** [Makefile:1464: deb-pkg] Errore 2
 ```
 You can change your config file .config
 
-CONFIG_SYSTEM_TRUSTED_KEYS="debian/canonical-certs.pem"   
-
-to   
-
-CONFIG_SYSTEM_TRUSTED_KEYS=""   
+1- Edit .config file, comment out CONFIG_DEBUG_INFO_BTF, and remove values from CONFIG_MODULE_SIG_KEY, CONFIG_SYSTEM_TRUSTED_KEYS, CONFIG_SYSTEM_REVOCATION_KEYS
+2- If compilation fails again, comment out CONFIG_MODULE_SIG_FORCE and CONFIG_MODULE_SIG_ALL in the .config file.
