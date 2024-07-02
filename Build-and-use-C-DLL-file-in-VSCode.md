@@ -257,20 +257,34 @@ MyLibrary/
 |   |-- mylibrary.cpp
 ```
 
-### Step 3: Write the C++ Code
+Using `LoadLibrary`, `GetProcAddress`, and `FreeLibrary` is another approach to working with DLLs, which allows dynamic loading of DLLs at runtime. This method is useful when you need to load a DLL dynamically based on certain conditions or when the DLL might not be present at compile time. Here’s how these functions work and how you can use them in a C++ project:
 
-#### `include/mylibrary.h`
+### `LoadLibrary`
+
+`LoadLibrary` is used to load a DLL at runtime. It returns a handle to the loaded DLL module.
+
+### `GetProcAddress`
+
+`GetProcAddress` is used to get the address of an exported function from the DLL. This function takes the handle to the DLL module and the name of the function as parameters.
+
+### `FreeLibrary`
+
+`FreeLibrary` is used to unload the DLL when it is no longer needed. This helps to free up resources.
+
+### Example
+
+Here’s an example of how you can use these functions to load a DLL and call its functions at runtime:
+
+#### 1. Create the DLL
+
+##### `mylibrary.h`
 
 ```cpp
 #ifndef MYLIBRARY_H
 #define MYLIBRARY_H
 
 #ifdef _WIN32
-  #ifdef MYLIBRARY_EXPORTS
-    #define MYLIBRARY_API __declspec(dllexport)
-  #else
-    #define MYLIBRARY_API __declspec(dllimport)
-  #endif
+  #define MYLIBRARY_API __declspec(dllexport)
 #else
   #define MYLIBRARY_API
 #endif
@@ -283,7 +297,7 @@ extern "C" {
 #endif // MYLIBRARY_H
 ```
 
-#### `src/mylibrary.cpp`
+##### `mylibrary.cpp`
 
 ```cpp
 #include "mylibrary.h"
@@ -297,67 +311,77 @@ int subtract(int a, int b) {
 }
 ```
 
-### Step 4: Compile the DLL
-
-1. **Open VS Code**: Open the `MyLibrary` folder in VS Code.
-2. **Open the Terminal**: Open a new terminal window in VS Code (`Terminal -> New Terminal`).
-3. **Compile the DLL**: Use the following command to compile the DLL:
+Compile the DLL using the following command:
 
 ```sh
-g++ -shared -o MyLibrary.dll -I include src/mylibrary.cpp -DMYLIBRARY_EXPORTS
+g++ -shared -o MyLibrary.dll -I include src/mylibrary.cpp
 ```
 
-This command tells the compiler to create a shared library (`-shared`), specify the output file as `MyLibrary.dll` (`-o MyLibrary.dll`), include the header files from the `include` directory (`-I include`), compile the source file `src/mylibrary.cpp`, and define `MYLIBRARY_EXPORTS` to properly export the functions.
+#### 2. Use the DLL in an Application
 
-### Step 5: Create an Application to Use the DLL
-
-1. **Create a Folder for Your Application**: Create a new directory for your application, e.g., `MyApp`.
-2. **Create the Source File**: Inside the application directory, create the `main.cpp` file.
-
-Example structure:
-```
-MyApp/
-|-- main.cpp
-```
-
-#### `main.cpp`
+##### `main.cpp`
 
 ```cpp
 #include <iostream>
-#include "mylibrary.h"
+#include <windows.h>
+
+typedef int (*AddFunc)(int, int);
+typedef int (*SubtractFunc)(int, int);
 
 int main() {
+    // Load the DLL
+    HMODULE hModule = LoadLibrary("MyLibrary.dll");
+    if (!hModule) {
+        std::cerr << "Could not load the DLL" << std::endl;
+        return 1;
+    }
+
+    // Get function addresses
+    AddFunc add = (AddFunc)GetProcAddress(hModule, "add");
+    SubtractFunc subtract = (SubtractFunc)GetProcAddress(hModule, "subtract");
+
+    if (!add || !subtract) {
+        std::cerr << "Could not locate the functions" << std::endl;
+        FreeLibrary(hModule);
+        return 1;
+    }
+
+    // Use the functions
     int result1 = add(3, 4);
     int result2 = subtract(7, 2);
 
     std::cout << "Addition: " << result1 << std::endl;
     std::cout << "Subtraction: " << result2 << std::endl;
 
+    // Free the DLL
+    FreeLibrary(hModule);
+
     return 0;
 }
 ```
 
-### Step 6: Compile the Application
+### Compile and Run the Application
 
-1. **Open VS Code**: Open the `MyApp` folder in VS Code.
-2. **Open the Terminal**: Open a new terminal window in VS Code (`Terminal -> New Terminal`).
-3. **Compile the Application**: Use the following command to compile the application, linking it to the DLL:
+1. **Compile the Application**:
 
 ```sh
-g++ -o MyApp.exe main.cpp -I ../MyLibrary/include -L ../MyLibrary -lMyLibrary
+g++ -o MyApp.exe main.cpp
 ```
 
-This command tells the compiler to create an executable named `MyApp.exe` (`-o MyApp.exe`), include the header files from the `MyLibrary/include` directory (`-I ../MyLibrary/include`), link against the `MyLibrary` directory (`-L ../MyLibrary`), and link the `MyLibrary` DLL (`-lMyLibrary`).
+2. **Ensure the DLL is in the Same Directory as the Executable**.
 
-### Step 7: Run the Application
-
-1. **Copy the DLL**: Ensure that `MyLibrary.dll` is in the same directory as `MyApp.exe` or in a directory included in the system PATH.
-2. **Run the Application**: In the terminal, run the executable:
+3. **Run the Application**:
 
 ```sh
 ./MyApp.exe
 ```
 
-If everything is set up correctly, you should see the output of the addition and subtraction functions.
+### Why Use This Approach?
 
-By following these steps, you can create and use a DLL in VS Code using terminal commands without relying on CMake or JSON configuration files.
+- **Flexibility**: You can load different versions of the DLL or load DLLs based on runtime conditions.
+- **Optional Components**: If a DLL is optional, you can check for its existence and load it if available, or provide fallback functionality.
+- **Delayed Loading**: DLLs are loaded only when needed, which can reduce the initial load time of the application.
+
+### Summary
+
+Using `LoadLibrary`, `GetProcAddress`, and `FreeLibrary` provides greater flexibility in managing DLLs, especially when the DLLs might not be available at compile time or when you need to load DLLs dynamically based on certain conditions. This method is particularly useful for large applications with optional components or plugins.
