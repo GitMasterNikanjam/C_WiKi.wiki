@@ -388,7 +388,7 @@ Using `LoadLibrary`, `GetProcAddress`, and `FreeLibrary` provides greater flexib
 
 ----------------------------
 
-Sure! Let's go through an example where we define a global variable in a DLL and then use that global variable in another C++ application.
+Let's go through an example where we define a global variable in a DLL and then use that global variable in another C++ application.
 
 ### Step 1: Create the DLL
 
@@ -532,3 +532,39 @@ g++ -o MyApp.exe main.cpp -I include
 ### Summary
 
 This example demonstrates how to create a DLL with global variables and use them in another C++ application. By using dynamic loading (`LoadLibrary`, `GetProcAddress`, `FreeLibrary`), you can load the DLL at runtime and access its functions and global variables. This approach is useful for modular applications, plugin systems, and scenarios where the DLL might not be available at compile time.
+
+-----------------------------
+
+The performance of a DLL (Dynamic Link Library) versus a statically linked library (a normal C++ library) can depend on several factors. Here are some considerations:
+
+### DLLs vs. Static Libraries
+
+1. **Loading and Linking**:
+   - **DLL**: DLLs are loaded dynamically at runtime, which means there is an overhead associated with loading and resolving symbols (functions and variables) during runtime. This overhead typically includes additional memory and CPU cycles.
+   - **Static Library**: Static libraries are linked directly into the executable at compile time. This means there is no runtime overhead for loading or resolving symbols.
+
+2. **Execution Speed**:
+   - Once loaded, the performance difference between a DLL and a static library for executing functions and accessing data is generally negligible. Both are accessed in memory similarly once they are loaded.
+
+3. **Startup Time**:
+   - **DLL**: Dynamic loading of DLLs can result in slower startup times compared to statically linked libraries because of the time required to load and link the DLLs during program initialization.
+   - **Static Library**: Statically linked libraries are typically faster to start because all required code is already present in the executable.
+
+4. **Memory Usage**:
+   - **DLL**: DLLs can lead to more efficient memory usage in certain scenarios because they can be shared across multiple applications. This is particularly beneficial when multiple applications use the same DLL.
+   - **Static Library**: Static libraries may result in slightly higher memory usage since each application that uses the library will have its own copy of the library code.
+
+### Use Cases for DLLs
+
+- **Modularity and Updates**: DLLs allow for modular code that can be updated independently of the main application.
+- **Plugin Architectures**: DLLs are commonly used for plugin architectures where additional functionality can be dynamically loaded at runtime.
+- **Versioning**: DLLs can support versioning mechanisms, allowing different versions of the same DLL to be used by different applications.
+
+### Performance Considerations
+
+- **CPU Overhead**: The overhead associated with loading and resolving symbols in DLLs can impact performance, especially in applications that require frequent dynamic loading and unloading of DLLs.
+- **Startup Time**: If startup time is critical, statically linking libraries might be more suitable to avoid the runtime loading overhead of DLLs.
+
+### Conclusion
+
+In general, the performance difference between using a DLL and a statically linked library in terms of execution speed is minimal once the DLL is loaded. However, DLLs may introduce additional startup overhead and slightly higher memory usage compared to static libraries. The choice between using a DLL or a static library often depends on factors such as modularity requirements, memory constraints, startup time sensitivity, and the need for runtime flexibility. Each has its strengths and is chosen based on the specific needs and constraints of the application or system.
