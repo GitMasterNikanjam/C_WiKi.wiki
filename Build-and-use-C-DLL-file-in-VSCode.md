@@ -450,9 +450,6 @@ g++ -shared -o MyLibrary.dll -I include src/mylibrary.cpp
 typedef int (*AddFunc)(int, int);
 typedef int (*SubtractFunc)(int, int);
 
-// Declare the global variable pointer
-typedef int* (*GetGlobalVarFunc)();
-
 int main() {
     // Load the DLL
     HMODULE hModule = LoadLibrary("MyLibrary.dll");
@@ -491,6 +488,7 @@ int main() {
 
     return 0;
 }
+
 ```
 
 ### Steps to Compile and Run the Application
