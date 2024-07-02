@@ -385,3 +385,152 @@ g++ -o MyApp.exe main.cpp
 ### Summary
 
 Using `LoadLibrary`, `GetProcAddress`, and `FreeLibrary` provides greater flexibility in managing DLLs, especially when the DLLs might not be available at compile time or when you need to load DLLs dynamically based on certain conditions. This method is particularly useful for large applications with optional components or plugins.
+
+----------------------------
+
+Sure! Let's go through an example where we define a global variable in a DLL and then use that global variable in another C++ application.
+
+### Step 1: Create the DLL
+
+#### 1.1 Header File: `mylibrary.h`
+
+```cpp
+#ifndef MYLIBRARY_H
+#define MYLIBRARY_H
+
+#ifdef _WIN32
+  #define MYLIBRARY_API __declspec(dllexport)
+#else
+  #define MYLIBRARY_API
+#endif
+
+extern "C" {
+    MYLIBRARY_API int add(int a, int b);
+    MYLIBRARY_API int subtract(int a, int b);
+}
+
+// Declare the global variable
+extern MYLIBRARY_API int globalVar;
+
+#endif // MYLIBRARY_H
+```
+
+#### 1.2 Source File: `mylibrary.cpp`
+
+```cpp
+#include "mylibrary.h"
+
+// Define the global variable
+int globalVar = 100;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+```
+
+#### 1.3 Compile the DLL
+
+```sh
+g++ -shared -o MyLibrary.dll -I include src/mylibrary.cpp
+```
+
+### Step 2: Create the Application that Uses the DLL
+
+#### 2.1 Application Source File: `main.cpp`
+
+```cpp
+#include <iostream>
+#include <windows.h>
+
+// Define function pointers
+typedef int (*AddFunc)(int, int);
+typedef int (*SubtractFunc)(int, int);
+
+// Declare the global variable pointer
+typedef int* (*GetGlobalVarFunc)();
+
+int main() {
+    // Load the DLL
+    HMODULE hModule = LoadLibrary("MyLibrary.dll");
+    if (!hModule) {
+        std::cerr << "Could not load the DLL" << std::endl;
+        return 1;
+    }
+
+    // Get function addresses
+    AddFunc add = (AddFunc)GetProcAddress(hModule, "add");
+    SubtractFunc subtract = (SubtractFunc)GetProcAddress(hModule, "subtract");
+
+    // Access the global variable directly
+    int* globalVarPtr = (int*)GetProcAddress(hModule, "globalVar");
+
+    if (!add || !subtract || !globalVarPtr) {
+        std::cerr << "Could not locate the functions or global variable" << std::endl;
+        FreeLibrary(hModule);
+        return 1;
+    }
+
+    // Use the functions
+    int result1 = add(3, 4);
+    int result2 = subtract(7, 2);
+
+    std::cout << "Addition: " << result1 << std::endl;
+    std::cout << "Subtraction: " << result2 << std::endl;
+
+    // Access and modify the global variable
+    std::cout << "Initial Global Variable: " << *globalVarPtr << std::endl;
+    *globalVarPtr = 200;
+    std::cout << "Modified Global Variable: " << *globalVarPtr << std::endl;
+
+    // Free the DLL
+    FreeLibrary(hModule);
+
+    return 0;
+}
+```
+
+### Steps to Compile and Run the Application
+
+1. **Compile the Application**:
+
+```sh
+g++ -o MyApp.exe main.cpp -I include
+```
+
+2. **Ensure the DLL is in the Same Directory as the Executable**.
+
+3. **Run the Application**:
+
+```sh
+./MyApp.exe
+```
+
+### Explanation
+
+1. **Loading the DLL**:
+    - `HMODULE hModule = LoadLibrary("MyLibrary.dll");`
+      - This function loads the DLL and returns a handle to it. If the DLL is not found, it returns `NULL`.
+
+2. **Getting Function Addresses**:
+    - `AddFunc add = (AddFunc)GetProcAddress(hModule, "add");`
+      - `GetProcAddress` retrieves the address of the `add` function from the DLL. The function name must match the name used in the DLL.
+
+3. **Accessing the Global Variable**:
+    - `int* globalVarPtr = (int*)GetProcAddress(hModule, "globalVar");`
+      - `GetProcAddress` is used to retrieve the address of the `globalVar`. The name must match the name used in the DLL.
+
+4. **Using the Functions and Global Variable**:
+    - The functions are called through the function pointers `add` and `subtract`.
+    - The global variable is accessed and modified through the pointer `globalVarPtr`.
+
+5. **Freeing the DLL**:
+    - `FreeLibrary(hModule);`
+      - This function unloads the DLL and frees the associated resources.
+
+### Summary
+
+This example demonstrates how to create a DLL with global variables and use them in another C++ application. By using dynamic loading (`LoadLibrary`, `GetProcAddress`, `FreeLibrary`), you can load the DLL at runtime and access its functions and global variables. This approach is useful for modular applications, plugin systems, and scenarios where the DLL might not be available at compile time.
