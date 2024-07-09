@@ -159,3 +159,175 @@ int main() {
 ### Conclusion
 
 Using JSON in C++ involves choosing the right library for your needs and understanding how to parse and serialize JSON data. Each library has its own strengths and may be more suitable for different use cases, such as performance-critical applications (RapidJSON) or ease of use (nlohmann/json).
+
+--------------------------------------
+
+The **nlohmann/json** library, also known as JSON for Modern C++, provides a variety of functions and variables to facilitate working with JSON in C++. Below is a detailed overview of the main features, functions, and variables of the library.
+
+### Basic Components
+
+1. **`json` Class**:
+   - The primary class provided by the library is `json`, which represents a JSON value.
+   - It can hold any JSON data type: null, boolean, number, string, array, or object.
+
+### Type Definitions
+
+- **`json::value_t`**: Enum class representing the different JSON types (`null`, `boolean`, `number_integer`, `number_unsigned`, `number_float`, `object`, `array`, `string`).
+- **`json::iterator` and `json::const_iterator`**: Iterators for traversing JSON arrays and objects.
+- **`json::reverse_iterator` and `json::const_reverse_iterator`**: Reverse iterators.
+- **`json::allocator_type`**: Allocator type for memory management.
+- **`json::pointer`**: JSON Pointer type for navigating within a JSON structure.
+- **`json::reference` and `json::const_reference`**: Reference types for JSON values.
+
+### Constructors
+
+- **Default constructor**: `json()`: Constructs an empty JSON value of type `null`.
+- **Type constructors**: Constructs a JSON value from different C++ types:
+  - `json(boolean_t value)`
+  - `json(number_integer_t value)`
+  - `json(number_unsigned_t value)`
+  - `json(number_float_t value)`
+  - `json(const char* value)`
+  - `json(const string_t& value)`
+  - `json(const array_t& value)`
+  - `json(const object_t& value)`
+- **Initializer list constructor**: `json(std::initializer_list<json> init)`: Constructs a JSON array or object from an initializer list.
+
+### Member Functions
+
+#### Serialization
+
+- **`dump()`**: Serializes the JSON object to a string.
+  - `std::string dump(int indent = -1, char indent_char = ' ', bool ensure_ascii = false) const`
+  - `indent`: Number of spaces for indentation (default is no indentation).
+  - `indent_char`: Character to use for indentation.
+  - `ensure_ascii`: Escape all non-ASCII characters if true.
+
+#### Parsing
+
+- **`parse()`**: Static method to parse a JSON string.
+  - `static json parse(const string_t& s, const parser_callback_t cb = nullptr, const bool allow_exceptions = true, const bool ignore_comments = false)`
+
+#### Accessors
+
+- **`at()`**: Access element with bounds checking.
+  - `reference at(size_type idx)` for arrays.
+  - `reference at(const typename object_t::key_type& key)` for objects.
+- **`operator[]`**: Access element without bounds checking.
+  - `reference operator[](size_type idx)` for arrays.
+  - `reference operator[](const typename object_t::key_type& key)` for objects.
+- **`front()`**: Access the first element.
+- **`back()`**: Access the last element.
+- **`value()`**: Get a value with a default if key does not exist.
+  - `template <class ValueType> ValueType value(const typename object_t::key_type& key, const ValueType& default_value) const`
+
+#### Modifiers
+
+- **`clear()`**: Clears the JSON object or array.
+- **`insert()`**: Inserts an element.
+  - `template <class... Args> std::pair<iterator, bool> insert(const_iterator pos, Args&&... args)`
+- **`emplace()`**: Constructs elements in-place.
+  - `template <class... Args> std::pair<iterator, bool> emplace(Args&&... args)`
+- **`push_back()`**: Adds an element to the end of a JSON array.
+- **`erase()`**: Removes elements.
+  - `iterator erase(iterator pos)`
+  - `size_type erase(const typename object_t::key_type& key)`
+
+#### Iterators
+
+- **`begin()`**: Returns an iterator to the beginning.
+- **`end()`**: Returns an iterator to the end.
+- **`cbegin()`**: Returns a constant iterator to the beginning.
+- **`cend()`**: Returns a constant iterator to the end.
+- **`rbegin()`**: Returns a reverse iterator to the beginning.
+- **`rend()`**: Returns a reverse iterator to the end.
+
+#### Capacity
+
+- **`empty()`**: Checks if the JSON object or array is empty.
+- **`size()`**: Returns the number of elements.
+- **`max_size()`**: Returns the maximum possible number of elements.
+
+#### Type Inspection
+
+- **`type()`**: Returns the type of the JSON value.
+- **`is_null()`**: Checks if the JSON value is null.
+- **`is_boolean()`**: Checks if the JSON value is a boolean.
+- **`is_number()`**: Checks if the JSON value is a number.
+- **`is_string()`**: Checks if the JSON value is a string.
+- **`is_array()`**: Checks if the JSON value is an array.
+- **`is_object()`**: Checks if the JSON value is an object.
+
+#### Conversion
+
+- **`get()`**: Converts JSON value to a specified type.
+  - `template <typename T> T get() const`
+- **`get_to()`**: Converts JSON value to a specified type and stores it in a given variable.
+  - `template <typename T> T& get_to(T& v) const`
+- **`get_ptr()`**: Returns a pointer to the value.
+  - `template <typename T> T* get_ptr() noexcept`
+- **`get_ref()`**: Returns a reference to the value.
+  - `template <typename T> T& get_ref()`
+- **`get_ref() const`**: Returns a constant reference to the value.
+
+### JSON Pointer and JSON Patch
+
+- **`json::json_pointer`**: A class for navigating JSON objects using JSON Pointers.
+- **`json::patch()`**: Applies a JSON Patch.
+  - `static json patch(const json& target, const json& patch)`
+
+### Exceptions
+
+- **`json::exception`**: Base class for all exceptions thrown by the library.
+- **`json::parse_error`**: Exception thrown during parsing.
+- **`json::type_error`**: Exception thrown for type mismatches.
+- **`json::out_of_range`**: Exception thrown for out-of-range errors.
+- **`json::other_error`**: Other exceptions.
+
+### Example
+
+Here is a simple example demonstrating some of these features:
+
+```cpp
+#include <iostream>
+#include <nlohmann/json.hpp>
+
+using json = nlohmann::json;
+
+int main() {
+    // Creating a JSON object
+    json j;
+    j["name"] = "John";
+    j["age"] = 30;
+    j["is_student"] = false;
+    j["address"] = {{"street", "123 Main St"}, {"city", "Anytown"}};
+
+    // Serializing to a string
+    std::string serialized = j.dump(4); // Pretty print with 4 spaces
+    std::cout << "Serialized JSON:\n" << serialized << std::endl;
+
+    // Parsing from a string
+    std::string jsonString = R"({"name": "Jane", "age": 25, "is_student": true})";
+    json j2 = json::parse(jsonString);
+
+    // Accessing values
+    std::string name = j2["name"];
+    int age = j2["age"];
+    bool is_student = j2["is_student"];
+
+    std::cout << "Name: " << name << "\nAge: " << age << "\nIs student: " << std::boolalpha << is_student << std::endl;
+
+    // Modifying values
+    j2["name"] = "Doe";
+    j2["address"] = {{"street", "456 Elm St"}, {"city", "Othertown"}};
+
+    // Iterating over a JSON object
+    for (auto& el : j2.items()) {
+        std::cout << el.key() << " : " << el.value() << "\n";
+    }
+
+    return 0;
+}
+```
+
+This example demonstrates creating a JSON object, serializing it to a string, parsing a JSON string, accessing and modifying values, and iterating over JSON object elements.
