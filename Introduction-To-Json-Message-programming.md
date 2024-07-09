@@ -331,3 +331,121 @@ int main() {
 ```
 
 This example demonstrates creating a JSON object, serializing it to a string, parsing a JSON string, accessing and modifying values, and iterating over JSON object elements.
+
+-------------------------------------
+
+Using `try` and `catch` blocks in C++ helps handle exceptions gracefully, preventing the program from crashing when an error occurs. When working with the **nlohmann/json** library, exceptions can be thrown during parsing, accessing elements, or performing invalid operations. These exceptions can be caught and handled using `try` and `catch` blocks.
+
+Here's an example demonstrating how to use `try` and `catch` with **nlohmann/json** to prevent errors:
+
+### Example Code
+
+```cpp
+#include <iostream>
+#include <nlohmann/json.hpp>
+
+using json = nlohmann::json;
+
+int main() {
+    std::string jsonString = R"({"name": "John", "age": "thirty", "is_student": false})"; // Note the invalid age
+
+    try {
+        // Parsing JSON from a string
+        json jsonObj = json::parse(jsonString);
+        std::cout << "Parsed JSON successfully!\n";
+
+        // Accessing values
+        std::string name = jsonObj.at("name");
+        int age = jsonObj.at("age"); // This line will throw an exception
+        bool isStudent = jsonObj.at("is_student");
+
+        std::cout << "Name: " << name << "\n";
+        std::cout << "Age: " << age << "\n";
+        std::cout << "Is Student: " << std::boolalpha << isStudent << "\n";
+    } catch (const json::parse_error& e) {
+        std::cerr << "Parse error: " << e.what() << std::endl;
+    } catch (const json::type_error& e) {
+        std::cerr << "Type error: " << e.what() << std::endl;
+    } catch (const json::out_of_range& e) {
+        std::cerr << "Out of range error: " << e.what() << std::endl;
+    } catch (const json::exception& e) {
+        std::cerr << "Other JSON error: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cerr << "Standard exception: " << e.what() << std::endl;
+    } catch (...) {
+        std::cerr << "Unknown error occurred" << std::endl;
+    }
+
+    std::cout << "Program continues after error handling.\n";
+
+    return 0;
+}
+```
+
+### Explanation
+
+1. **`try` Block**:
+   - The `try` block contains code that may throw an exception. In this example, it includes parsing a JSON string and accessing its elements.
+
+2. **`catch` Blocks**:
+   - **`catch (const json::parse_error& e)`**: Catches exceptions related to JSON parsing errors.
+   - **`catch (const json::type_error& e)`**: Catches exceptions related to type mismatches (e.g., trying to convert a string to an integer).
+   - **`catch (const json::out_of_range& e)`**: Catches exceptions related to accessing elements that are out of range.
+   - **`catch (const json::exception& e)`**: Catches any other exceptions specific to the JSON library.
+   - **`catch (const std::exception& e)`**: Catches standard exceptions not specific to the JSON library.
+   - **`catch (...)`**: Catches any other exceptions not covered by the previous `catch` blocks.
+
+### Additional Example with Function
+
+Here’s another example where a function parses a JSON string and handles exceptions internally:
+
+```cpp
+#include <iostream>
+#include <nlohmann/json.hpp>
+
+using json = nlohmann::json;
+
+json parseJson(const std::string& jsonString) {
+    try {
+        json jsonObj = json::parse(jsonString);
+        return jsonObj;
+    } catch (const json::parse_error& e) {
+        std::cerr << "Parse error: " << e.what() << std::endl;
+    } catch (const json::type_error& e) {
+        std::cerr << "Type error: " << e.what() << std::endl;
+    } catch (const json::out_of_range& e) {
+        std::cerr << "Out of range error: " << e.what() << std::endl;
+    } catch (const json::exception& e) {
+        std::cerr << "Other JSON error: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cerr << "Standard exception: " << e.what() << std::endl;
+    } catch (...) {
+        std::cerr << "Unknown error occurred" << std::endl;
+    }
+
+    // Return an empty JSON object in case of error
+    return json();
+}
+
+int main() {
+    std::string jsonString = R"({"name": "John", "age": "thirty", "is_student": false})"; // Note the invalid age
+
+    json jsonObj = parseJson(jsonString);
+
+    // Check if parsing was successful
+    if (!jsonObj.empty()) {
+        std::cout << "Parsed JSON successfully!\n";
+    } else {
+        std::cout << "Failed to parse JSON.\n";
+    }
+
+    std::cout << "Program continues after error handling.\n";
+
+    return 0;
+}
+```
+
+In this example, the `parseJson` function handles exceptions internally and returns an empty JSON object if an error occurs. This approach helps isolate error handling within specific functions, making the main code cleaner and more readable.
+
+---------------------------------------
+
