@@ -449,3 +449,174 @@ In this example, the `parseJson` function handles exceptions internally and retu
 
 ---------------------------------------
 
+Reading byte-by-byte from a TCP buffer and checking for specific acknowledgment characters to determine the start and end of a JSON message can be a good approach, especially when messages might be interleaved or if they contain non-JSON data. This method allows you to delineate JSON messages accurately and avoid parsing errors.
+
+### Implementation Strategy
+
+1. **Define Start and End Markers**: Decide on specific characters or sequences to mark the beginning and end of JSON messages. Common choices are `{` and `}` for JSON objects or `[` and `]` for JSON arrays.
+2. **Buffering Data**: Read data byte-by-byte from the TCP buffer and accumulate it into a custom buffer.
+3. **State Management**: Maintain a state to track whether you are currently within a JSON message or outside it.
+4. **Parse JSON**: Once a complete JSON message is accumulated, parse it using the **nlohmann/json** library.
+
+If you prefer not to use the Boost.Asio library, you can use the standard C++ socket programming APIs provided by the operating system. For example, on Unix-like systems, you can use the POSIX sockets API, and on Windows, you can use the Winsock API.
+
+Below is an example of a TCP server that reads data byte-by-byte using the POSIX sockets API on Unix-like systems (Linux, macOS).
+
+### TCP Server Example using POSIX Sockets
+
+```cpp
+#include <iostream>
+#include <string>
+#include <thread>
+#include <vector>
+#include <cstring>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+#include <nlohmann/json.hpp>
+
+using json = nlohmann::json;
+
+void handle_client(int client_socket) {
+    try {
+        char buffer[1];
+        std::string custom_buffer;
+        bool inside_json = false;
+        int brace_count = 0;
+
+        while (true) {
+            ssize_t bytes_received = recv(client_socket, buffer, 1, 0);
+
+            if (bytes_received < 0) {
+                std::cerr << "Error reading from socket" << std::endl;
+                close(client_socket);
+                return;
+            } else if (bytes_received == 0) {
+                std::cout << "Client disconnected" << std::endl;
+                close(client_socket);
+                return;
+            }
+
+            char c = buffer[0];
+
+            // Check for the start of a JSON object
+            if (c == '{' && !inside_json) {
+                inside_json = true;
+                brace_count = 1;
+                custom_buffer += c;
+            } else if (inside_json) {
+                custom_buffer += c;
+                if (c == '{') {
+                    brace_count++;
+                } else if (c == '}') {
+                    brace_count--;
+                    if (brace_count == 0) {
+                        // End of JSON message
+                        inside_json = false;
+
+                        try {
+                            json jsonObj = json::parse(custom_buffer);
+                            std::cout << "Received JSON message: " << jsonObj.dump(4) << std::endl;
+                            // Handle the JSON message here
+                        } catch (json::parse_error& e) {
+                            std::cerr << "Failed to parse JSON message: " << e.what() << std::endl;
+                        }
+
+                        custom_buffer.clear();
+                    }
+                }
+            } else {
+                // Handle non-JSON data
+                std::cout << "Received non-JSON data: " << c << std::endl;
+            }
+        }
+    } catch (std::exception& e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+    }
+}
+
+int main() {
+    int server_socket = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_socket < 0) {
+        std::cerr << "Error creating socket" << std::endl;
+        return 1;
+    }
+
+    sockaddr_in server_addr;
+    std::memset(&server_addr, 0, sizeof(server_addr));
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_addr.s_addr = INADDR_ANY;
+    server_addr.sin_port = htons(12345);
+
+    if (bind(server_socket, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
+        std::cerr << "Error binding socket" << std::endl;
+        close(server_socket);
+        return 1;
+    }
+
+    if (listen(server_socket, 5) < 0) {
+        std::cerr << "Error listening on socket" << std::endl;
+        close(server_socket);
+        return 1;
+    }
+
+    std::cout << "Server is running on port 12345..." << std::endl;
+
+    while (true) {
+        sockaddr_in client_addr;
+        socklen_t client_addr_len = sizeof(client_addr);
+        int client_socket = accept(server_socket, (struct sockaddr*)&client_addr, &client_addr_len);
+        if (client_socket < 0) {
+            std::cerr << "Error accepting connection" << std::endl;
+            close(server_socket);
+            return 1;
+        }
+
+        std::thread(handle_client, client_socket).detach();
+    }
+
+    close(server_socket);
+    return 0;
+}
+```
+
+### Explanation
+
+1. **Socket Creation**: 
+   - `socket(AF_INET, SOCK_STREAM, 0)` creates a TCP socket.
+
+2. **Binding**: 
+   - `bind(server_socket, (struct sockaddr*)&server_addr, sizeof(server_addr))` binds the socket to a specific address and port (12345).
+
+3. **Listening**: 
+   - `listen(server_socket, 5)` puts the socket in a listening state, allowing it to accept incoming connections.
+
+4. **Accepting Connections**: 
+   - `accept(server_socket, (struct sockaddr*)&client_addr, &client_addr_len)` accepts a new client connection.
+
+5. **Handling Client Connections**: 
+   - `handle_client(int client_socket)` function runs in a separate thread to handle each client connection.
+   - Inside `handle_client`, data is read byte-by-byte using `recv`.
+   - JSON messages are detected based on `{` and `}` characters, with `brace_count` used to keep track of nested braces.
+   - Non-JSON data is simply printed out.
+
+6. **JSON Parsing**: 
+   - JSON messages are parsed using the **nlohmann/json** library.
+
+### Compiling the Code
+
+To compile this code, you can use a C++ compiler like `g++`:
+
+```sh
+g++ -std=c++11 -pthread -o tcp_server tcp_server.cpp -ljsoncpp
+```
+
+Replace `tcp_server.cpp` with the name of your source file.
+
+### Considerations
+
+- **Portability**: This example uses POSIX sockets, which are available on Unix-like systems (Linux, macOS). For Windows, you would need to use the Winsock API and include `<winsock2.h>`.
+- **Error Handling**: The example includes basic error handling. In a production application, you would likely need more robust error handling and possibly reconnection logic.
+- **Thread Safety**: The `std::thread` library is used to handle multiple clients concurrently. Ensure thread safety when accessing shared resources.
+
+This approach avoids external libraries and relies solely on standard C++ and POSIX sockets for network communication.
