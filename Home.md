@@ -9,7 +9,8 @@ Welcome to the C_utility wiki!
   - [chrono Library](https://github.com/GitMasterNikanjam/C_utility/wiki/chrono-Library)   
   - [cstdlib in Cpp](https://github.com/GitMasterNikanjam/C_utility/wiki/cstdlib-in-Cpp)   
   - [fstream Library](https://github.com/GitMasterNikanjam/C_utility/wiki/fstream-Library)   
-  - [The Standard Template Library (STL)](https://github.com/GitMasterNikanjam/C_utility/wiki/The-Standard-Template-Library-(STL))   
+  - [The Standard Template Library (STL)](https://github.com/GitMasterNikanjam/C_utility/wiki/The-Standard-Template-Library-(STL))    
+  - [unordered_map Standard Template Library (STL)](https://github.com/GitMasterNikanjam/C_utility/wiki/unordered_map-Standard-Template-Library-(STL))
 
 - **techniques:**
   - [How use try catch in C](https://github.com/GitMasterNikanjam/C_utility/wiki/How-use-try-catch-in-C---)   
