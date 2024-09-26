@@ -792,4 +792,151 @@ By managing your files effectively and utilizing Doxygen’s capabilities, you c
 
 --------------------------------------
 
+Adding an "Example" tab in your Doxygen documentation involves creating a structured way to present code examples or usage instructions. This typically includes customizing the Doxygen configuration, writing example code, and creating links in your main documentation to point to these examples. Here’s how you can do it step-by-step:
 
+### 1. **Modify the Doxyfile Configuration**
+
+First, ensure your Doxygen configuration file (`Doxyfile`) is set up to include examples.
+
+#### a) Enable HTML Output
+
+Make sure your `Doxyfile` has HTML output enabled:
+
+```plaintext
+GENERATE_HTML = YES
+```
+
+#### b) Set the EXAMPLES Input
+
+You can specify a directory for your example files:
+
+```plaintext
+EXAMPLES       = examples  # Directory containing your example files
+```
+
+### 2. **Create an Example Directory**
+
+Create a directory called `examples` in your project root. Inside this directory, you can add various example files (e.g., `example1.cpp`, `example2.cpp`, etc.).
+
+### 3. **Write Example Code Files**
+
+Create example files in the `examples` directory that demonstrate how to use your functions, classes, or modules.
+
+#### Example of `example1.cpp`:
+
+```cpp
+/**
+ * @file example1.cpp
+ * @brief Example of using the ModuleA class.
+ * 
+ * This example shows how to create an instance of ModuleA and use its methods.
+ */
+
+#include "moduleA.h"
+#include <iostream>
+
+int main() {
+    ModuleA obj;
+    obj.execute(5);
+    std::cout << "Example executed successfully!" << std::endl;
+    return 0;
+}
+```
+
+### 4. **Linking to Examples in the Documentation**
+
+You can create a section in your documentation that links to these example files. You can do this in the main file or wherever you want to reference the examples.
+
+#### Example of Linking in `main.cpp`:
+
+```cpp
+/**
+ * @file main.cpp
+ * @brief Main entry point of My Project.
+ * 
+ * This file contains the main function that initializes the application
+ * and handles the overall flow of the program.
+ * 
+ * @section examples Examples
+ * 
+ * For example usage, see:
+ * - @ref example1 "Example 1: Using ModuleA"
+ * 
+ * @note Make sure to check the examples directory for more sample code.
+ */
+
+#include "moduleA.h"
+#include "moduleB.h"
+
+int main() {
+    // Initialize application
+    return 0;
+}
+```
+
+### 5. **Creating a Separate Example Page (Optional)**
+
+If you want to create a dedicated page for examples, you can do so by creating an HTML file and linking it.
+
+#### Example of `example_page.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Examples - My Project</title>
+</head>
+<body>
+    <h1>Examples</h1>
+    <p>This page contains examples of how to use the various modules.</p>
+    <ul>
+        <li><a href="examples/example1.html">Example 1: Using ModuleA</a></li>
+        <li><a href="examples/example2.html">Example 2: Using ModuleB</a></li>
+        <!-- Add more examples as needed -->
+    </ul>
+</body>
+</html>
+```
+
+### 6. **Modify the Header to Add an Example Tab**
+
+You can modify your `custom_header.html` file to add a new tab for the examples section.
+
+#### Updated `custom_header.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Project Documentation</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link to any custom styles -->
+</head>
+<body>
+    <div id="custom-tab">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="custom_tab.html">Custom Tab</a></li>
+            <li><a href="example_page.html">Examples</a></li> <!-- Link to the Examples tab -->
+        </ul>
+    </div>
+</body>
+</html>
+```
+
+### 7. **Run Doxygen**
+
+After setting everything up, run Doxygen to generate the documentation:
+
+```bash
+doxygen doc/Doxyfile
+```
+
+### 8. **View the Documentation**
+
+Navigate to the generated HTML output (typically in `doc/html`), and open `index.html` in a web browser. You should see your new "Examples" tab linked in the header, and clicking it should take you to your examples page or display the example files.
+
+### Conclusion
+
+By following these steps, you can create an "Example" tab in your Doxygen-generated HTML documentation that provides users with practical code examples to reference. This improves the usability and clarity of your documentation, making it easier for users to understand how to implement your code. If you have further questions or specific needs, feel free to ask!
