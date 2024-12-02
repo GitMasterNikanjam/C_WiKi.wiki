@@ -172,6 +172,7 @@ reboot system and in advanced option see name of your certain kernel version nam
 
 change `GRUB_DEFAULT` to "Ubuntu, with Linux 5.4.48-rt77" and again reboot system. 
 
+- Dont forget use `sudo update-grub`
 
 # [Error in compiling/installing RealTime Kernel on Ubuntu](https://askubuntu.com/questions/1327749/error-in-compiling-installing-realtime-kernel-on-ubuntu-20-04-2-lts)
 If you see this error:  
