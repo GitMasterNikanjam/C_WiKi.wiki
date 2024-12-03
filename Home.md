@@ -26,7 +26,8 @@ Welcome to the C_utility wiki!
   - [Network TCP IP Programming For Linux](https://github.com/GitMasterNikanjam/C_utility/wiki/Network-TCP-IP-Programming-For-Linux)   
   - [Run programs at startup (Linux) by Systemd Service](https://github.com/GitMasterNikanjam/C_utility/wiki/Run-programs-at-startup-(Linux)-by-Systemd-Service)  
   - [Doxygen tool for create documentatio](https://github.com/GitMasterNikanjam/C_utility/wiki/Doxygen-tool-for-create-documentation)   
-  - [Configure network settings in Ubuntu](https://github.com/GitMasterNikanjam/C_WiKi/wiki/Configure-network-settings-in-Ubuntu)
+  - [Configure network settings in Ubuntu](https://github.com/GitMasterNikanjam/C_WiKi/wiki/Configure-network-settings-in-Ubuntu)  
+  - [Network Configuration with netplan](https://github.com/GitMasterNikanjam/C_WiKi/wiki/Network-Configuration-with-netplan)
 
 - **Examples:**  
   - [Convert TLE Epoch Time To UTC Time](https://github.com/GitMasterNikanjam/C_utility/wiki/Convert-TLE-Epoch-Time-To-UTC-Time)
