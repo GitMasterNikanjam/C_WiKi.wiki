@@ -27,7 +27,8 @@ Welcome to the C_utility wiki!
   - [Run programs at startup (Linux) by Systemd Service](https://github.com/GitMasterNikanjam/C_utility/wiki/Run-programs-at-startup-(Linux)-by-Systemd-Service)  
   - [Doxygen tool for create documentatio](https://github.com/GitMasterNikanjam/C_utility/wiki/Doxygen-tool-for-create-documentation)   
   - [Configure network settings in Ubuntu](https://github.com/GitMasterNikanjam/C_WiKi/wiki/Configure-network-settings-in-Ubuntu)  
-  - [Network Configuration with netplan](https://github.com/GitMasterNikanjam/C_WiKi/wiki/Network-Configuration-with-netplan)
+  - [Network Configuration with netplan](https://github.com/GitMasterNikanjam/C_WiKi/wiki/Network-Configuration-with-netplan)   
+  - [A start job is running for wait for netwo](https://github.com/GitMasterNikanjam/C_WiKi/wiki/A-start-job-is-running-for-wait-for-network-to-be-configured.-Ubuntu-server)    
 
 - **Examples:**  
   - [Convert TLE Epoch Time To UTC Time](https://github.com/GitMasterNikanjam/C_utility/wiki/Convert-TLE-Epoch-Time-To-UTC-Time)
